@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Romantic Proposal</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fecfef, #ffecd2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: serif;
+  font-style: italic;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  color: #d63384;
+}
+
+h1 {
+  font-size: 3rem;
+  text-shadow: 0 0 12px rgba(255,20,147,0.6);
+}
+
+p {
+  font-size: 1.4rem;
+}
+
+.buttons {
+  margin-top: 30px;
+}
+
+button {
+  padding: 15px 28px;
+  font-size: 1.4rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yes {
+  background: linear-gradient(45deg, #ff6b9d, #c44569);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(255,107,157,.7);
+  transition: transform .3s;
+}
+
+#yes:hover {
+  transform: scale(1.1);
+}
+
+#no {
+  background: linear-gradient(45deg, #f093fb, #f5576c);
+  color: white;
+  box-shadow: 0 0 18px rgba(240,147,251,.7);
+  position: fixed;
+}
+
+.celebration {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  color: #d63384;
+}
+
+.celebration h1 {
+  font-size: 4rem;
+}
+
+.celebration p {
+  font-size: 1.6rem;
+}
+
+.heart {
+  position: absolute;
+  color: #ff1493;
+  animation: float 4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100px) scale(1.3);
+    opacity: 0;
+  }
+}
+
+@media(max-width:768px){
+  h1 { font-size: 2rem; }
+  p  { font-size: 1.1rem; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="proposal">
+  <h1>Will You Be Mine? 💖</h1>
+  <p>I have something important to ask you...</p>
+  <div class="buttons">
+    <button id="yes">YES 💕</button>
+    <button id="no">NO</button>
+  </div>
+</div>
+
+<div class="celebration" id="celebration">
+  <h1>Yay! 💖</h1>
+  <p>
+    You just made my world brighter ✨<br>
+    I promise to care for you,<br>
+    respect you, and always stand by you ❤️<br><br>
+    Forever & always 💫
+  </p>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const proposal = document.getElementById("proposal");
+const celebration = document.getElementById("celebration");
+
+const messages = [
+  "No",
+  "Are you sure?",
+  "Really?",
+  "Think again!",
+  "Don't be silly!",
+  "Give it a chance!",
+  "Please reconsider",
+  "You might regret this!",
+  "Are you certain?",
+  "Last chance!"
+];
+
+let index = 0;
+
+function moveNo() {
+  const padding = 25;
+  const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+  const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.transition = "left 0.3s, top 0.3s";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  noBtn.textContent = "❌ " + messages[index];
+  index = (index + 1) % messages.length;
+}
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+// YES action
+yesBtn.addEventListener("click", () => {
+  proposal.style.display = "none";
+  celebration.style.display = "flex";
+
+  // hearts explosion
+  for(let i=0;i<40;i++){
+    setTimeout(()=>{
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "❤️";
+      heart.style.left = Math.random()*100+"vw";
+      heart.style.fontSize = Math.random()*20+20+"px";
+      document.body.appendChild(heart);
+
+      setTimeout(()=>heart.remove(), 4000);
+    }, i*100);
+  }
+});
+
+// floating hearts always
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random()*15+10+"px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 4000);
+}, 1200);
+
+</script>
+
+</body>
+</html>
